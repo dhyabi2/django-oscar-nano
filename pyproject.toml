@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-oscar-nano"
+version = "0.1.0"
+description = "Nano (XNO) payments for django-oscar, confirmed by your own Nano node"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["django-oscar>=3.2", "requests>=2.28"]
+keywords = ["django", "oscar", "payments", "nano", "xno", "cryptocurrency"]
+classifiers = ["Framework :: Django", "Programming Language :: Python :: 3"]
+
+[project.urls]
+Homepage = "https://github.com/dhyabi2/django-oscar-nano"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-django>=4.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+oscar_nano = ["templates/oscar_nano/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

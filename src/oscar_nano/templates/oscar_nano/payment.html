@@ -1,0 +1,11 @@
+{% load i18n %}{% if quote %}
+<section class="nano-payment" data-status-url="{{ status_url }}">
+  {% if quote.is_paid %}
+    <p>{% trans "Nano payment received." %} <code>{{ quote.block_hash }}</code></p>
+  {% else %}
+    <p>{% blocktrans %}Send exactly <strong>{{ amount }} XNO</strong> to{% endblocktrans %} <code>{{ quote.account }}</code></p>
+    <p><a href="{{ uri }}">{% trans "Open in wallet" %}</a></p>
+    <form method="post" action="{{ status_url }}">{% csrf_token %}<button type="submit">{% trans "I have paid" %}</button></form>
+  {% endif %}
+</section>
+{% endif %}
